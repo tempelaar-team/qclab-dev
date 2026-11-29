@@ -227,6 +227,10 @@
   
 
   
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
 </div>
 
     </header>
@@ -413,6 +417,42 @@ For that reason, it is often a convenient choice when working with harmonic osci
 QC Lab are implemented in a manner that is invariant to the choice of weights. Likewise, Ingredients in QC Lab are also invariant to the choice of weights.
 However, Model objects may enforce some choice of weights as part of their initialization rather than allowing this to be changed by a user.</p>
 <p>Conversions to and from complex-valued classical coordinates are conveniently implemented in the following functions.</p>
+<section id="physical-positions-and-momenta-in-a-general-basis">
+<span id="physical-z-conj"></span><h2>Physical Positions and Momenta in a General Basis<a class="headerlink" href="#physical-positions-and-momenta-in-a-general-basis" title="Link to this heading">#</a></h2>
+<p>A basis in which the coordinates <code class="docutils literal notranslate"><span class="pre">q</span></code> and <code class="docutils literal notranslate"><span class="pre">p</span></code> of the conversion functions above are a physical position and a physical momentum is called a physical basis.
+A Model can also be defined in another basis, for example with the phonons of a lattice in reciprocal space.
+If <span class="math notranslate nohighlight">\(z = U z'\)</span>, where <span class="math notranslate nohighlight">\(z'\)</span> is in a physical basis and <span class="math notranslate nohighlight">\(U\)</span> is unitary, the physical z-conjugation matrix is</p>
+<div class="math notranslate nohighlight">
+\[S = U U^{T}.\]</div>
+<p>It is the symmetric unitary matrix for which <span class="math notranslate nohighlight">\(z \rightarrow S z^{*}\)</span> reverses all physical momenta while leaving all physical positions unchanged, and it equals the identity in a physical basis.
+The physical position and momentum components of <span class="math notranslate nohighlight">\(z\)</span> are <span class="math notranslate nohighlight">\((z + S z^{*})/2\)</span> and <span class="math notranslate nohighlight">\((z - S z^{*})/2\)</span>, as calculated by the functions <code class="docutils literal notranslate"><span class="pre">calc_z_physical_position_component</span></code> and <code class="docutils literal notranslate"><span class="pre">calc_z_physical_momentum_component</span></code> in <code class="docutils literal notranslate"><span class="pre">qclab.functions</span></code>.</p>
+<p>The following four Recipe entries determine <span class="math notranslate nohighlight">\(S\)</span> from the Hamiltonians of the Model and write it to the State object as <code class="docutils literal notranslate"><span class="pre">physical_z_conj_matrix</span></code>.
+They are placed in an initialization Recipe after the classical coordinates are initialized:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">partial</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">qclab</span><span class="w"> </span><span class="kn">import</span> <span class="n">tasks</span>
+
+<span class="n">physical_z_conj_recipe</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">tasks</span><span class="o">.</span><span class="n">update_dh_qc_dzc</span><span class="p">,</span>
+    <span class="n">tasks</span><span class="o">.</span><span class="n">initialize_z_probe</span><span class="p">,</span>
+    <span class="n">partial</span><span class="p">(</span>
+        <span class="n">tasks</span><span class="o">.</span><span class="n">update_classical_force</span><span class="p">,</span>
+        <span class="n">z_name</span><span class="o">=</span><span class="s2">"z_probe"</span><span class="p">,</span>
+        <span class="n">classical_force_name</span><span class="o">=</span><span class="s2">"classical_force_probe"</span><span class="p">,</span>
+    <span class="p">),</span>
+    <span class="n">tasks</span><span class="o">.</span><span class="n">initialize_physical_z_conj_matrix</span><span class="p">,</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>The first entry evaluates the gradient of the quantum–classical interaction Hamiltonian with respect to <span class="math notranslate nohighlight">\(z^{*}\)</span>, the second sets up displaced coordinates, and the third evaluates the classical force at those coordinates; <code class="docutils literal notranslate"><span class="pre">initialize_physical_z_conj_matrix</span></code> uses the gradient and the forces to determine <span class="math notranslate nohighlight">\(S\)</span>.</p>
+<p>The MSMASH Algorithm includes these entries in its initialization Recipe, for use in its rescaling and frustrated-hop reversal of the physical momentum (described in <a class="reference internal" href="algorithm.html#msmash-source"><span class="std std-ref">Multi-State Mapping Approach to Surface Hopping Example</span></a>).
+By default, the frustrated-hop reversal of the physical momentum assumes that the classical Hamiltonian is the sum of a kinetic energy that is quadratic in the physical momenta and a potential energy that depends on the physical positions only.
+A Model for which this does not hold can supply the <code class="docutils literal notranslate"><span class="pre">physical_momentum_reversal</span></code> Ingredient, for example <code class="docutils literal notranslate"><span class="pre">physical_momentum_reversal_numerical</span></code> (see <a class="reference internal" href="ingredient.html#ingredient"><span class="std std-ref">Ingredients</span></a>).</p>
+<p>A Model can also supply <span class="math notranslate nohighlight">\(S\)</span> through the <code class="docutils literal notranslate"><span class="pre">physical_z_conj_matrix</span></code> Ingredient (see <a class="reference internal" href="ingredient.html#ingredient"><span class="std std-ref">Ingredients</span></a>).
+This is needed when the quantum–classical interaction Hamiltonian depends on the physical momenta, in which case <span class="math notranslate nohighlight">\(S\)</span> cannot be determined from the Hamiltonians.
+If <span class="math notranslate nohighlight">\(S\)</span> cannot be determined and no Ingredient supplies it, a warning is logged and the identity is used, which is valid only in a physical basis.
+Ingredients that act on the real and imaginary parts of <span class="math notranslate nohighlight">\(z\)</span> directly, such as <code class="docutils literal notranslate"><span class="pre">hop_harmonic</span></code> and the <code class="docutils literal notranslate"><span class="pre">init_classical</span></code> Ingredients, are written for a physical basis.
+A Model defined in another basis should use them only where they are unchanged by the change of basis, as for harmonic modes of equal frequency and weight, and otherwise supply its own.</p>
+</section>
 </section>
 
 
@@ -440,6 +480,24 @@ However, Model objects may enforce some choice of weights as part of their initi
             </div>
             
             
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#physical-positions-and-momenta-in-a-general-basis">Physical Positions and Momenta in a General Basis</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
               
             
           </div>

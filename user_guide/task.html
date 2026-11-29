@@ -851,6 +851,115 @@ functions.sample_wf_db_focused_msmash is used.</p>
 </ul>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.initialization_tasks.initialize_z_probe">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.initialization_tasks.</span></span><span class="sig-name descname"><span class="pre">initialize_z_probe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dh_qc_dzc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dh_qc_dzc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_probe_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z_probe'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.initialization_tasks.initialize_z_probe" title="Link to this definition">#</a></dt>
+<dd><p>Initializes the probe coordinates for the Hessian of the classical Hamiltonian.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>z_name</strong> – Name of classical coordinates in the State object.</p></li>
+<li><p><strong>dh_qc_dzc_name</strong> – Name of the gradient of the quantum–classical interaction Hamiltonian in the
+State object.</p></li>
+<li><p><strong>z_probe_name</strong> – Name under which to store the probe coordinates in the State object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>sim.model.constants.h_c_hessian_finite_difference_delta</strong> (<em>float, default: numerical_constants.H_C_HESSIAN_FINITE_DIFFERENCE_DELTA</em>) – Displacement of the probe coordinates from zero.</p></li>
+<li><p><strong>sim.model.update_dh_qc_dzc</strong> (<em>Bool, default: True</em>) – If False, the gradient is taken from a single trajectory.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Ingredients<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>physical_z_conj_matrix</strong> (<em>optional</em>) – Physical z-conjugation matrix. If present, no probe coordinates are needed.</p>
+</dd>
+<dt class="field-even">Reads<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>state[z_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Complex-valued classical coordinates.</p></li>
+<li><p><strong>state[dh_qc_dzc_name]</strong> (<em>tuple</em>) – Gradient of the quantum–classical interaction Hamiltonian in sparse format.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Writes<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state[z_probe_name]</strong> (<em>ndarray of shape (P, C), dtype=complex128</em>) – Probe coordinates, displaced from zero along the positive and negative,
+real and imaginary directions of each classical coordinate.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>B = sim.settings.batch_size</p></li>
+<li><p>C = sim.model.constants.num_classical_coordinates</p></li>
+<li><p>P = 4C, or 0 if the Hessian of the classical Hamiltonian is not needed</p></li>
+<li><p>The Hessian follows from the gradient of the classical Hamiltonian evaluated
+at the probe coordinates. It is only needed by
+<code class="docutils literal notranslate"><span class="pre">initialize_physical_z_conj_matrix</span></code> if the gradient of the quantum–classical
+interaction Hamiltonian does not determine the physical z-conjugation matrix,
+which is defined there. If it is not needed, an empty array is written.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.initialization_tasks.initialize_physical_z_conj_matrix">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.initialization_tasks.</span></span><span class="sig-name descname"><span class="pre">initialize_physical_z_conj_matrix</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dh_qc_dzc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dh_qc_dzc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">classical_force_probe_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'classical_force_probe'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physical_z_conj_matrix_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'physical_z_conj_matrix'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.initialization_tasks.initialize_physical_z_conj_matrix" title="Link to this definition">#</a></dt>
+<dd><p>Initializes the physical z-conjugation matrix.</p>
+<p>The physical z-conjugation matrix <span class="math notranslate nohighlight">\(S\)</span> is the symmetric unitary matrix for
+which <span class="math notranslate nohighlight">\(z \rightarrow S z^{*}\)</span> reverses all physical momenta while leaving
+all physical positions unchanged. It is determined from</p>
+<div class="math notranslate nohighlight">
+\[\frac{\partial \hat{H}_{\mathrm{q-c}}}{\partial z_{\xi}^{*}} = \sum_{\xi'} S_{\xi\xi'} \left(\frac{\partial \hat{H}_{\mathrm{q-c}}}{\partial z_{\xi'}^{*}}\right)^{\dagger}\]</div>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>z_name</strong> – Name of classical coordinates in the State object.</p></li>
+<li><p><strong>dh_qc_dzc_name</strong> – Name of the gradient of the quantum–classical interaction Hamiltonian in the
+State object.</p></li>
+<li><p><strong>classical_force_probe_name</strong> – Name of the gradient of the classical Hamiltonian at the probe coordinates
+in the State object.</p></li>
+<li><p><strong>physical_z_conj_matrix_name</strong> – Name under which to store the physical z-conjugation matrix in the State object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>sim.model.constants.h_c_hessian_finite_difference_delta</strong> (<em>float, default: numerical_constants.H_C_HESSIAN_FINITE_DIFFERENCE_DELTA</em>) – Displacement of the probe coordinates from zero.</p></li>
+<li><p><strong>sim.model.update_dh_qc_dzc</strong> (<em>Bool, default: True</em>) – If False, the gradient is taken from a single trajectory.</p></li>
+<li><p><strong>sim.settings.debug</strong> (<em>Bool, default: False</em>) – If True, information on how the matrix was determined is logged.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Ingredients<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>physical_z_conj_matrix</strong> (<em>optional</em>) – Physical z-conjugation matrix. Overrides the numerical determination.</p></li>
+<li><p><strong>h_c</strong> – Classical Hamiltonian.</p></li>
+<li><p><strong>h_qc</strong> – Quantum–classical interaction Hamiltonian.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Reads<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>state[z_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Complex-valued classical coordinates.</p></li>
+<li><p><strong>state[dh_qc_dzc_name]</strong> (<em>tuple</em>) – Gradient of the quantum–classical interaction Hamiltonian in sparse format.</p></li>
+<li><p><strong>state[classical_force_probe_name]</strong> (<em>ndarray of shape (P, C), dtype=complex128</em>) – Gradient of the classical Hamiltonian at the probe coordinates. Optional.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Writes<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state[physical_z_conj_matrix_name]</strong> (<em>ndarray of shape (C, C), dtype=complex128</em>) – Physical z-conjugation matrix.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>B = sim.settings.batch_size</p></li>
+<li><p>C = sim.model.constants.num_classical_coordinates</p></li>
+<li><p>P = 4C, or 0 if the Hessian of the classical Hamiltonian is not needed</p></li>
+<li><p>When <span class="math notranslate nohighlight">\(z = U z'\)</span>, with physical positions and momenta proportional to the
+real and imaginary parts of <span class="math notranslate nohighlight">\(z'\)</span>, then <span class="math notranslate nohighlight">\(S = U U^{T}\)</span>. The physical
+position and momentum components of <span class="math notranslate nohighlight">\(z\)</span> are <span class="math notranslate nohighlight">\((z + S z^{*})/2\)</span> and
+<span class="math notranslate nohighlight">\((z - S z^{*})/2\)</span>.</p></li>
+<li><p>The relation above holds when the quantum–classical interaction Hamiltonian
+does not depend on physical momenta. Directions of the classical coordinates
+that it leaves undetermined are resolved by the Hessian of the classical
+Hamiltonian, if the gradient of the classical Hamiltonian at the probe
+coordinates is present in the State object.</p></li>
+<li><p>If no valid matrix is found, a warning is logged and the identity is used.</p></li>
+</ul>
+</dd></dl>
+
 </section>
 <section id="module-qclab.tasks.update_tasks">
 <span id="update-tasks"></span><h3>Update Tasks<a class="headerlink" href="#module-qclab.tasks.update_tasks" title="Link to this heading">#</a></h3>
@@ -2187,7 +2296,7 @@ ndarray where the first index corresponds to the trajectory index.</p></li>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_act_surf_hop_msmash">
-<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_act_surf_hop_msmash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvecs_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvecs'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_surf_ind_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'act_surf_ind'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvals_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvals'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvecs_previous_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvecs_previous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_previous_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z_previous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_db_previous_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_db_previous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_surf_ind_previous_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'act_surf_ind_previous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_surf_wf_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'act_surf_wf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h_q_tot_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'h_q_tot'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_act_surf_hop_msmash" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_act_surf_hop_msmash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvecs_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvecs'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_surf_ind_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'act_surf_ind'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvals_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvals'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvecs_previous_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvecs_previous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_previous_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z_previous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_db_previous_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_db_previous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_surf_ind_previous_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'act_surf_ind_previous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_surf_wf_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'act_surf_wf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h_q_tot_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'h_q_tot'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physical_z_conj_matrix_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'physical_z_conj_matrix'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_act_surf_hop_msmash" title="Link to this definition">#</a></dt>
 <dd><p>Resolve accepted/frustrated hops for the crossing trajectories and write the
 post-hop state back. Extracts the trajectories whose argmax surface changed, evolves
 them together (lockstep max_hops / bisection with a done-mask; _resolve_crossing
@@ -2207,16 +2316,16 @@ than the full batch keeps the cost proportional to the number of hops.</p>
 <li><p><strong>act_surf_ind_previous_name</strong> – Name of the start-of-step active-surface index snapshot in the State object.</p></li>
 <li><p><strong>act_surf_wf_name</strong> – Name of the active-surface wavefunction in the State object.</p></li>
 <li><p><strong>h_q_tot_name</strong> – Name of the total quantum Hamiltonian in the State object.</p></li>
+<li><p><strong>physical_z_conj_matrix_name</strong> – Name of the physical z-conjugation matrix in the State object.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>sim.settings.dt_update</strong> – Update time step, used for the bisection sub-stepping.</p></li>
 <li><p><strong>sim.algorithm.settings.gauge_fixing</strong> – Eigenvector gauge-fixing mode.</p></li>
-<li><p><strong>sim.algorithm.settings.reverse_frustrated_hops</strong> – Whether to reverse the momentum on a frustrated hop. The reversal is not
-representation-invariant; set to False when basis invariance is required.</p></li>
-<li><p><strong>sim.model.constants.classical_coordinate_mass</strong> – Mass of each classical coordinate.</p></li>
-<li><p><strong>sim.model.constants.classical_coordinate_weight</strong> – Weight of each classical coordinate.</p></li>
+<li><p><strong>sim.algorithm.settings.reverse_frustrated_hops</strong> – Whether to reverse the physical momentum on a frustrated hop. The reversal
+conserves the classical energy, by default under the assumption given in the
+Notes.</p></li>
 <li><p><strong>sim.model.constants.num_quantum_states</strong> – Number of quantum states N.</p></li>
 <li><p><strong>sim.model.constants.num_classical_coordinates</strong> – Number of classical coordinates C.</p></li>
 <li><p><strong>sim.algorithm.settings.use_gauge_field_force</strong> – Whether update_quantum_classical_force adds the gauge-field term (default
@@ -2227,16 +2336,16 @@ False).</p></li>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>h_q</strong> (<em>required</em>) – Quantum Hamiltonian, via update_h_q_tot.</p></li>
 <li><p><strong>h_qc</strong> (<em>required</em>) – Quantum–classical interaction Hamiltonian, via update_h_q_tot.</p></li>
-<li><p><strong>h_c</strong> (<em>required</em>) – Classical Hamiltonian, via the numerical_fssh_hop energy-conservation solve.</p></li>
-<li><p><strong>dh_qc_dzc</strong> (<em>optional, default: finite-difference estimate</em>) – Gradient of the quantum–classical interaction Hamiltonian, for the rescaling
-direction;
-falls back to a finite-difference estimate when the Model omits it.</p></li>
+<li><p><strong>h_c</strong> (<em>required</em>) – Classical Hamiltonian, for the numerical_fssh_hop energy-conservation solve
+and the frustrated-hop reversal of the physical momentum.</p></li>
+<li><p><strong>dh_qc_dzc</strong> (<em>optional, default: finite-difference estimate</em>) – Gradient of the quantum–classical interaction Hamiltonian, for the direction
+of the rescaling and reversal; falls back to a finite-difference estimate when
+the Model omits it.</p></li>
 <li><p><strong>dh_c_dzc</strong> (<em>optional, default: finite-difference estimate</em>) – Gradient of the classical Hamiltonian, for the classical force; falls back to a
 finite-difference estimate when the Model omits it.</p></li>
-<li><p><strong>rescaling_direction_fssh</strong> (optional, default: <code class="docutils literal notranslate"><span class="pre">calc_resc_dir_z_fssh</span></code>) – Model-supplied gauge-fixed rescaling direction; when absent, the direction is
-assembled from the shared calc_resc_dir_z_fssh.</p></li>
-<li><p><strong>hop</strong> (optional, default: <code class="docutils literal notranslate"><span class="pre">functions.numerical_fssh_hop</span></code>) – Model hop Ingredient for the accepted-hop energy-conservation solve; when
-absent, the shared numerical_fssh_hop grid solve is used.</p></li>
+<li><p><strong>hop</strong> (optional, default: <code class="docutils literal notranslate"><span class="pre">functions.numerical_fssh_hop</span></code>) – Model hop Ingredient for the accepted-hop energy-conservation solve.</p></li>
+<li><p><strong>physical_momentum_reversal</strong> (optional, default: <code class="docutils literal notranslate"><span class="pre">functions.calc_z_physical_momentum_reversal</span></code>) – Model Ingredient for the frustrated-hop reversal of the physical momentum, for
+example <code class="docutils literal notranslate"><span class="pre">physical_momentum_reversal_numerical</span></code>.</p></li>
 <li><p><strong>gauge_field_force</strong> (<em>optional, used only when use_gauge_field_force is True</em>) – Gauge-field contribution to the quantum–classical force, via
 update_quantum_classical_force.</p></li>
 </ul>
@@ -2249,6 +2358,8 @@ update_quantum_classical_force.</p></li>
 <li><p><strong>state[z_previous_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Start-of-step classical coordinates the rescale solves from.</p></li>
 <li><p><strong>state[wf_db_previous_name]</strong> (<em>ndarray of shape (B, N), dtype=complex128</em>) – Start-of-step diabatic wavefunction the rescale solves from.</p></li>
 <li><p><strong>state[eigvecs_previous_name]</strong> (<em>ndarray of shape (B, N, N), dtype=complex128</em>) – Gauge reference for the recomputed post-hop eigenvectors.</p></li>
+<li><p><strong>state[physical_z_conj_matrix_name]</strong> (<em>ndarray of shape (C, C), dtype=complex128</em>) – Physical z-conjugation matrix, for the rescaling and reversal of the physical
+momentum.</p></li>
 </ul>
 </dd>
 <dt class="field-odd">Writes<span class="colon">:</span></dt>
@@ -2269,6 +2380,10 @@ state[eigvecs_previous_name].</p></li>
 <li><p>B = sim.settings.batch_size</p></li>
 <li><p>C = sim.model.constants.num_classical_coordinates</p></li>
 <li><p>N = sim.model.constants.num_quantum_states</p></li>
+<li><p>Without the physical_momentum_reversal Ingredient, the frustrated-hop reversal of
+the physical momentum assumes that the classical Hamiltonian is the sum of a
+kinetic energy that is quadratic in the physical momenta and a potential energy
+that depends on the physical positions only.</p></li>
 </ul>
 </dd></dl>
 
@@ -2277,7 +2392,8 @@ state[eigvecs_previous_name].</p></li>
 <span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_dm_db_msmash</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dm_db'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_dm_db_msmash" title="Link to this definition">#</a></dt>
 <dd><p>Diabatic density matrix from the MASH estimator,</p>
 <div class="math notranslate nohighlight">
-\[\rho_{\zeta\zeta'} = \alpha_N\, c_\zeta c_{\zeta'}^{*} + \delta_{\zeta\zeta'}\,(1 - \alpha_N) / N,\]</div>
+\[\rho_{\zeta\zeta'} = \alpha_N\, c_\zeta c_{\zeta'}^{*}
+    + \delta_{\zeta\zeta'}\,(1 - \alpha_N) / N,\]</div>
 <p>whose diagonal is the population estimator</p>
 <div class="math notranslate nohighlight">
 \[\Phi_\zeta = 1/N + \alpha_N\,(|c_\zeta|^2 - 1/N),\]</div>
@@ -2482,6 +2598,8 @@ output dictionary.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_dm_adb_0_fssh"><code class="docutils literal notranslate"><span class="pre">initialize_dm_adb_0_fssh()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_wf_db_msmash"><code class="docutils literal notranslate"><span class="pre">initialize_wf_db_msmash()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_act_surf_msmash"><code class="docutils literal notranslate"><span class="pre">initialize_act_surf_msmash()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_z_probe"><code class="docutils literal notranslate"><span class="pre">initialize_z_probe()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_physical_z_conj_matrix"><code class="docutils literal notranslate"><span class="pre">initialize_physical_z_conj_matrix()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#module-qclab.tasks.update_tasks">Update Tasks</a><ul class="pst-show_toc_level nav section-nav flex-column">
