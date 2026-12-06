@@ -1470,6 +1470,62 @@ adiabatic to diabatic.</p></li>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_hop_prob_lzsh">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_hop_prob_lzsh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvals_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvals'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvals_previous_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvals_previous'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvals_previous_2_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvals_previous_2'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_surf_ind_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'act_surf_ind'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_prob_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hop_prob'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target_selection</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'maximum_curvature'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_hop_prob_lzsh" title="Link to this definition">#</a></dt>
+<dd><p>Updates the Landau–Zener hopping probabilities from the active surface.</p>
+<p>For each pair of the active surface <span class="math notranslate nohighlight">\(a\)</span> and another state <span class="math notranslate nohighlight">\(\beta\)</span>, the
+gap <span class="math notranslate nohighlight">\(\Delta E = \lvert E_\beta - E_a \rvert\)</span> over the last three update
+time steps is tested for a minimum; a parabola through the three points gives the
+minimal gap <span class="math notranslate nohighlight">\(\Delta E_{\min}\)</span> and the second time derivative
+<span class="math notranslate nohighlight">\(\Delta\ddot{E}\)</span> of the gap. The hopping probability is then</p>
+<div class="math notranslate nohighlight">
+\[P_{a \rightarrow \beta} = \exp\left(-\frac{\pi}{2}\sqrt{\frac{\Delta E_{\min}^3}{\Delta\ddot{E}}}\right).\]</div>
+<p>With more than two states, only one target keeps its probability, chosen by
+<code class="docutils literal notranslate"><span class="pre">target_selection</span></code>. Probabilities summing to more than one are normalized. The
+probabilities are zero until eigenvalues from three update time steps are available.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>eigvals_name</strong> – Name of the current eigenvalues in the State object.</p></li>
+<li><p><strong>eigvals_previous_name</strong> – Name of the eigenvalues of the previous update time step in the State object.</p></li>
+<li><p><strong>eigvals_previous_2_name</strong> – Name of the eigenvalues of two update time steps ago in the State object.</p></li>
+<li><p><strong>act_surf_ind_name</strong> – Name of the active surface index in the State object.</p></li>
+<li><p><strong>hop_prob_name</strong> – Name under which to store the hopping probabilities in the State object.</p></li>
+<li><p><strong>target_selection</strong> (default: <code class="docutils literal notranslate"><span class="pre">&quot;maximum_curvature&quot;</span></code>) – Rule for the hopping probabilities when more than two states are present:
+<code class="docutils literal notranslate"><span class="pre">&quot;maximum_curvature&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;maximum_probability&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;nearest&quot;</span></code>, which keep
+only the target with the largest <span class="math notranslate nohighlight">\(\Delta\ddot{E}\)</span>, the largest
+probability or the smallest gap, or <code class="docutils literal notranslate"><span class="pre">&quot;normalized_probability&quot;</span></code>, which keeps
+every target (see Notes).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>sim.settings.dt_update</strong> (<em>float</em>) – Update time step.</p>
+</dd>
+<dt class="field-odd">Reads<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state[eigvals_name]</strong> (<em>ndarray of shape (B, N), dtype=float64</em>) – Eigenvalues of the total quantum Hamiltonian at the current update time step.</p></li>
+<li><p><strong>state[eigvals_previous_name]</strong> (<em>ndarray of shape (B, N), dtype=float64 (optional)</em>) – Eigenvalues of the total quantum Hamiltonian at the previous update time step.</p></li>
+<li><p><strong>state[eigvals_previous_2_name]</strong> (<em>ndarray of shape (B, N), dtype=float64 (optional)</em>) – Eigenvalues of the total quantum Hamiltonian two update time steps ago.</p></li>
+<li><p><strong>state[act_surf_ind_name]</strong> (<em>ndarray of shape (B,), dtype=int</em>) – Active surface index.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Writes<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>state[hop_prob_name]</strong> (<em>ndarray of shape (B, N), dtype=float64</em>) – Hopping probability to each state.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>B = sim.settings.batch_size</p></li>
+<li><p>N = sim.model.constants.num_quantum_states</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;normalized_probability&quot;</span></code> is the multi-state extension of Smith &amp; Akimov
+(J. Phys. Chem. Lett. 2020, 11 (4), 1456–1465.
+<a class="reference external" href="https://doi.org/10.1021/acs.jpclett.9b03687">https://doi.org/10.1021/acs.jpclett.9b03687</a>). Jíra et al. (2025) found it to give
+incorrect results for their three-state model systems and recommend
+<code class="docutils literal notranslate"><span class="pre">&quot;maximum_curvature&quot;</span></code>.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_hop_inds_fssh">
 <span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_hop_inds_fssh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_surf_ind_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'act_surf_ind'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_prob_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hop_prob'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_prob_rand_vals_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hop_prob_rand_vals'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_ind_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hop_ind'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_dest_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hop_dest'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_bool_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hop_bool'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hop_pairs_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'hop_pairs'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_hop_inds_fssh" title="Link to this definition">#</a></dt>
 <dd><p>Updates indices of trajectories that hop according to their probabilities (but may later be frustrated) and their destination state indices.</p>
@@ -1545,6 +1601,46 @@ at the single trajectory level.</p>
 <p class="rubric">Notes</p>
 <ul class="simple">
 <li><p>C = sim.settings.batch_size</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_resc_dir_z_pairs_isotropic">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_resc_dir_z_pairs_isotropic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physical_z_conj_matrix_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'physical_z_conj_matrix'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resc_dir_z_pairs_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'resc_dir_z_pairs'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_resc_dir_z_pairs_isotropic" title="Link to this definition">#</a></dt>
+<dd><p>Updates the isotropic momentum rescaling directions for every pair of states.</p>
+<p>The directions are stored in the layout <code class="docutils literal notranslate"><span class="pre">update_hop_vals_fssh</span></code> accepts
+through <code class="docutils literal notranslate"><span class="pre">derivative_coupling_dzc_name</span></code>. QC Lab’s hop Ingredients return a
+coordinate shift of <span class="math notranslate nohighlight">\(-i\gamma\)</span> times the direction, where <span class="math notranslate nohighlight">\(\gamma\)</span> is
+the rescaling factor the hop Ingredient solves for. The direction is
+<span class="math notranslate nohighlight">\((z - S z^{*})/(2i)\)</span>, the physical momentum component of <span class="math notranslate nohighlight">\(z\)</span> divided
+by <span class="math notranslate nohighlight">\(i\)</span>, with <span class="math notranslate nohighlight">\(S\)</span> the physical z-conjugation matrix (see
+<code class="docutils literal notranslate"><span class="pre">initialize_physical_z_conj_matrix</span></code>). The shift then scales all physical
+momenta by a common factor and leaves all physical positions fixed.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>z_name</strong> – Name of the complex-valued classical coordinates in the State object.</p></li>
+<li><p><strong>physical_z_conj_matrix_name</strong> – Name of the physical z-conjugation matrix in the State object.</p></li>
+<li><p><strong>resc_dir_z_pairs_name</strong> – Name under which to store the rescaling directions in the State object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Reads<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>state[z_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Complex-valued classical coordinates.</p></li>
+<li><p><strong>state[physical_z_conj_matrix_name]</strong> (<em>ndarray of shape (C, C), dtype=complex128</em>) – Physical z-conjugation matrix.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Writes<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state[resc_dir_z_pairs_name]</strong> (<em>ndarray of shape (B, C, N, N), dtype=complex128</em>) – Rescaling direction of each trajectory, the same for every pair of states.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>B = sim.settings.batch_size</p></li>
+<li><p>C = sim.model.constants.num_classical_coordinates</p></li>
+<li><p>N = sim.model.constants.num_quantum_states</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">update_hop_vals_fssh</span></code> gives precedence to a Model’s
+<code class="docutils literal notranslate"><span class="pre">rescaling_direction_fssh</span></code> Ingredient, if present, over these directions.</p></li>
 </ul>
 </dd></dl>
 
@@ -2761,8 +2857,10 @@ output dictionary.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_wf_db_propagator"><code class="docutils literal notranslate"><span class="pre">update_wf_db_propagator()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_wf_db_rk4"><code class="docutils literal notranslate"><span class="pre">update_wf_db_rk4()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_hop_prob_fssh"><code class="docutils literal notranslate"><span class="pre">update_hop_prob_fssh()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_hop_prob_lzsh"><code class="docutils literal notranslate"><span class="pre">update_hop_prob_lzsh()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_hop_inds_fssh"><code class="docutils literal notranslate"><span class="pre">update_hop_inds_fssh()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_z_shift_fssh"><code class="docutils literal notranslate"><span class="pre">update_z_shift_fssh()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_resc_dir_z_pairs_isotropic"><code class="docutils literal notranslate"><span class="pre">update_resc_dir_z_pairs_isotropic()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_hop_vals_fssh"><code class="docutils literal notranslate"><span class="pre">update_hop_vals_fssh()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_z_hop"><code class="docutils literal notranslate"><span class="pre">update_z_hop()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_act_surf_hop"><code class="docutils literal notranslate"><span class="pre">update_act_surf_hop()</span></code></a></li>
