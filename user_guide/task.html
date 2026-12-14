@@ -26,8 +26,8 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
@@ -36,10 +36,10 @@
     <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=3c1c6b95" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=5929fcd5"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
@@ -2105,7 +2105,7 @@ computed for the single branch.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_adb_connection">
-<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_adb_connection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adb_connection_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'adb_connection'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">classical_force_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'classical_force'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantum_classical_force_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'quantum_classical_force'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative_coupling_dzc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'derivative_coupling_dzc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_overlaps_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'aip_wf_overlaps'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_derivative_coupling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_adb_connection" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_adb_connection</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">adb_connection_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'adb_connection'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">classical_force_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'classical_force'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantum_classical_force_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'quantum_classical_force'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative_coupling_dzc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'derivative_coupling_dzc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_overlaps_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'aip_wf_overlaps'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">update_derivative_coupling</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gauge_signs_adb_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gauge_signs_adb'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_adb_connection" title="Link to this definition">#</a></dt>
 <dd><p>Updates the adiabatic connection matrix.</p>
 <p>This matrix describes the coupling between different adiabatic states.</p>
 <div class="math notranslate nohighlight">
@@ -2114,7 +2114,13 @@ computed for the single branch.</p>
 <div class="math notranslate nohighlight">
 \[B = \dot{z}^{*}\cdot U^{\dagger}\partial_{z^{*}} U\]</div>
 <p>and <span class="math notranslate nohighlight">\(U\)</span> is a matrix of adiabatic states (column vectors).</p>
-<p>Updates the derivative coupling if needed.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">use_wf_overlaps_for_adb_connection</span></code> is True and wavefunction overlaps are
+present, the adiabatic connection follows from the overlaps by finite difference.
+Otherwise it follows from the derivative coupling tensor, which is calculated if
+absent or if <code class="docutils literal notranslate"><span class="pre">update_derivative_coupling</span></code> is True. A newly calculated derivative
+coupling tensor is brought into the tracked gauge (see
+<code class="docutils literal notranslate"><span class="pre">update_wf_overlaps_gauge</span></code>). Wavefunction overlaps must already be in the tracked
+gauge.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2123,29 +2129,39 @@ computed for the single branch.</p>
 <li><p><strong>classical_force_name</strong> – Name of the classical force in the State object.</p></li>
 <li><p><strong>quantum_classical_force_name</strong> – Name of the quantum-classical force in the State object.</p></li>
 <li><p><strong>derivative_coupling_dzc_name</strong> – Name of the derivative coupling tensor in the State object.</p></li>
-<li><p><strong>use_wf_overlaps</strong> – Boolean indicating if the wavefunction overlaps should be used to construct
-the adiabatic connection.</p></li>
 <li><p><strong>wf_overlaps_name</strong> – Name of the wavefunction overlaps in the State object.</p></li>
+<li><p><strong>update_derivative_coupling</strong> – If True, recalculates the derivative coupling tensor when the adiabatic
+connection follows from it.</p></li>
+<li><p><strong>gauge_signs_adb_name</strong> – Name of the adiabatic gauge signs in the State object.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>sim.algorithm.settings.use_wf_overlaps_for_adb_connection</strong> (<em>bool, default: False</em>) – If True, uses a finite difference formula to construct the adiabatic connection
-from wavefunction overlaps. If False, uses the derivative coupling.</p>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>sim.settings.dt_update</strong> (<em>float</em>) – Update time step.</p></li>
+<li><p><strong>sim.model.constants.num_quantum_states</strong> (<em>int</em>) – Number of quantum states N.</p></li>
+<li><p><strong>sim.algorithm.settings.use_wf_overlaps_for_adb_connection</strong> (<em>bool, default: False</em>) – If True, uses a finite difference formula to construct the adiabatic connection
+from wavefunction overlaps. If False, uses the derivative coupling tensor.</p></li>
+</ul>
 </dd>
 <dt class="field-odd">Ingredients<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>adb_connection</strong> – Adiabatic connection matrix.</p></li>
-<li><p><strong>derivative_coupling_dzc</strong> – Derivative coupling matrix.</p></li>
-</ul>
+<dd class="field-odd"><p><strong>derivative_coupling_dzc</strong> – Derivative coupling tensor, through <code class="docutils literal notranslate"><span class="pre">update_derivative_coupling_dzc</span></code>.</p>
 </dd>
 <dt class="field-even">Reads<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>state[z_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Complex-valued classical coordinates.</p></li>
-<li><p><strong>state[wf_overlaps_name]</strong> (<em>ndarray of shape (B, N, N), dtype=float64</em>) – Wavefunction overlaps.</p></li>
+<li><p><strong>state[classical_force_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Classical force.</p></li>
+<li><p><strong>state[quantum_classical_force_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Quantum-classical force.</p></li>
+<li><p><strong>state[derivative_coupling_dzc_name]</strong> (<em>ndarray of shape (B, C, N, N), dtype=complex128 (optional)</em>) – Derivative coupling tensor.</p></li>
+<li><p><strong>state[wf_overlaps_name]</strong> (<em>ndarray of shape (B, M, M), dtype=float64 (optional)</em>) – Wavefunction overlaps in the tracked gauge, of which the first N states are
+used.</p></li>
+<li><p><strong>state[gauge_signs_adb_name]</strong> (<em>ndarray of shape (B, M), dtype=float64 (optional)</em>) – Adiabatic gauge signs, applied to a newly calculated derivative coupling tensor.</p></li>
 </ul>
 </dd>
 <dt class="field-odd">Writes<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>state[adb_connection_name]</strong> (<em>ndarray of shape (B, N, N), dtype=complex128</em>) – Adiabatic connection.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state[adb_connection_name]</strong> (<em>ndarray of shape (B, N, N), dtype=complex128</em>) – Adiabatic connection.</p></li>
+<li><p><strong>state[derivative_coupling_dzc_name]</strong> (<em>ndarray of shape (B, C, N, N), dtype=complex128</em>) – Derivative coupling tensor in the tracked gauge, if newly calculated.</p></li>
+</ul>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -2153,6 +2169,7 @@ from wavefunction overlaps. If False, uses the derivative coupling.</p>
 <li><p>B = sim.settings.batch_size</p></li>
 <li><p>N = sim.model.constants.num_quantum_states</p></li>
 <li><p>C = sim.model.constants.num_classical_coordinates</p></li>
+<li><p>M &gt;= N is the number of states in the wavefunction overlaps.</p></li>
 </ul>
 </dd></dl>
 
@@ -2306,24 +2323,31 @@ from wavefunction overlaps. If False, uses the derivative coupling.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_derivative_coupling_dzc_gauge">
-<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_derivative_coupling_dzc_gauge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_overlaps_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'aip_wf_overlaps'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative_coupling_dzc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'derivative_coupling_dzc'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_derivative_coupling_dzc_gauge" title="Link to this definition">#</a></dt>
-<dd><p>Updates the gauge of the derivative coupling tensor using the wavefunction overlaps.
-Assumes real-valued wavefunction overlaps.</p>
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_derivative_coupling_dzc_gauge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">derivative_coupling_dzc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'derivative_coupling_dzc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gauge_signs_adb_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gauge_signs_adb'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_derivative_coupling_dzc_gauge" title="Link to this definition">#</a></dt>
+<dd><p>Updates the gauge of the derivative coupling tensor using the adiabatic gauge signs.</p>
+<p>The derivative coupling tensor must come from the same electronic-structure
+calculation as the most recent wavefunction overlaps, so that the adiabatic gauge
+signs determined by <code class="docutils literal notranslate"><span class="pre">update_wf_overlaps_gauge</span></code> bring it into the tracked gauge.
+Call this Task once for each newly calculated derivative coupling tensor; a second
+call reverses the first.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>wf_overlaps_name</strong> – Name of the wavefunction overlaps in the State object.</p></li>
 <li><p><strong>derivative_coupling_dzc_name</strong> – Name of the derivative coupling tensor in the State object.</p></li>
+<li><p><strong>gauge_signs_adb_name</strong> – Name of the adiabatic gauge signs in the State object.</p></li>
 </ul>
 </dd>
-<dt class="field-even">Reads<span class="colon">:</span></dt>
-<dd class="field-even"><ul class="simple">
-<li><p><strong>state[wf_overlaps_name]</strong> (<em>ndarray of shape (B, N), dtype=float64</em>) – Wavefunction overlaps.</p></li>
-<li><p><strong>state[derivative_coupling_dzc_name]</strong> (<em>ndarray of shape (B, C, N, N), dtype=float64</em>) – Derivative coupling tensor.</p></li>
+<dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>sim.model.constants.num_quantum_states</strong> (<em>int</em>) – Number of quantum states N.</p>
+</dd>
+<dt class="field-odd">Reads<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state[gauge_signs_adb_name]</strong> (<em>ndarray of shape (B, M), dtype=float64 (optional)</em>) – Signs that bring the current adiabatic states into the tracked gauge.</p></li>
+<li><p><strong>state[derivative_coupling_dzc_name]</strong> (<em>ndarray of shape (B, C, N, N), dtype=complex128</em>) – Derivative coupling tensor.</p></li>
 </ul>
 </dd>
-<dt class="field-odd">Writes<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>state[derivative_coupling_dzc_name]</strong> (<em>ndarray of shape (B, C, N, N), dtype=float64</em>) – Derivative coupling tensor in the updated gauge.</p>
+<dt class="field-even">Writes<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>state[derivative_coupling_dzc_name]</strong> (<em>ndarray of shape (B, C, N, N), dtype=complex128</em>) – Derivative coupling tensor in the tracked gauge.</p>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
@@ -2331,28 +2355,55 @@ Assumes real-valued wavefunction overlaps.</p>
 <li><p>B = sim.settings.batch_size</p></li>
 <li><p>N = sim.model.constants.num_quantum_states</p></li>
 <li><p>C = sim.model.constants.num_classical_coordinates</p></li>
+<li><p>M &gt;= N is the number of states in the wavefunction overlaps.</p></li>
+<li><p>Without gauge signs, i.e. before the first wavefunction overlaps, the derivative
+coupling tensor is left unchanged.</p></li>
 </ul>
 </dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_wf_overlaps_gauge">
-<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_wf_overlaps_gauge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_overlaps_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'aip_wf_overlaps'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_wf_overlaps_gauge" title="Link to this definition">#</a></dt>
-<dd><p>Updates the gauge of the overlap matrix. Assumes real-valued overlaps.</p>
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_wf_overlaps_gauge</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_overlaps_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'aip_wf_overlaps'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gauge_signs_adb_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gauge_signs_adb'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_wf_overlaps_gauge" title="Link to this definition">#</a></dt>
+<dd><p>Updates the gauge of the wavefunction overlaps and the adiabatic gauge signs.</p>
+<p>Electronic-structure codes return adiabatic states with arbitrary signs at each
+geometry. The tracked gauge is the sign convention of the adiabatic states carried
+over from one update time step to the next: the sign of each adiabatic state is
+chosen such that its overlap with itself at the previous update time step is
+positive. The adiabatic gauge signs hold these signs relative to the output of the
+electronic-structure code. The overlaps
+<span class="math notranslate nohighlight">\(S_{\alpha\beta} = \langle \alpha(t - \Delta t) | \beta(t) \rangle\)</span>
+are brought into the tracked gauge: the rows are multiplied by the gauge signs of
+the previous adiabatic states, and the columns by the gauge signs of the current
+adiabatic states, chosen such that the diagonal becomes positive.</p>
+<p>Call this Task once for each newly calculated overlap matrix; a second call would
+carry the gauge signs over twice.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>wf_overlaps_name</strong> – The name of the wavefunction overlaps in the State object.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>wf_overlaps_name</strong> – Name of the wavefunction overlaps in the State object.</p></li>
+<li><p><strong>gauge_signs_adb_name</strong> – Name of the adiabatic gauge signs in the State object.</p></li>
+</ul>
 </dd>
 <dt class="field-even">Reads<span class="colon">:</span></dt>
-<dd class="field-even"><p><strong>state[wf_overlaps_name]</strong> (<em>ndarray of shape (B, N), dtype=float64</em>) – Wavefunction overlaps.</p>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>state[wf_overlaps_name]</strong> (<em>ndarray of shape (B, M, M), dtype=float64</em>) – Wavefunction overlaps between the previous and current adiabatic states.</p></li>
+<li><p><strong>state[gauge_signs_adb_name]</strong> (<em>ndarray of shape (B, M), dtype=float64 (optional)</em>) – Gauge signs of the previous adiabatic states. All signs are positive if absent.</p></li>
+</ul>
 </dd>
 <dt class="field-odd">Writes<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>state[wf_overlaps_name]</strong> (<em>ndarray of shape (B, N), dtype=float64</em>) – Wavefunction overlaps in the updated gauge.</p>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state[wf_overlaps_name]</strong> (<em>ndarray of shape (B, M, M), dtype=float64</em>) – Wavefunction overlaps in the tracked gauge.</p></li>
+<li><p><strong>state[gauge_signs_adb_name]</strong> (<em>ndarray of shape (B, M), dtype=float64</em>) – Gauge signs of the current adiabatic states.</p></li>
+</ul>
 </dd>
 </dl>
 <p class="rubric">Notes</p>
 <ul class="simple">
 <li><p>B = sim.settings.batch_size</p></li>
-<li><p>N = sim.model.constants.num_quantum_states</p></li>
+<li><p>M &gt;= sim.model.constants.num_quantum_states is the number of states in the
+wavefunction overlaps.</p></li>
+<li><p>Assumes real-valued wavefunction overlaps; the gauge freedom of each adiabatic
+state is then a sign.</p></li>
 </ul>
 </dd></dl>
 
@@ -2912,8 +2963,8 @@ output dictionary.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
   <footer class="bd-footer">
 <div class="bd-footer__inner bd-page-width">
@@ -2946,7 +2997,7 @@ output dictionary.</p>
         <div class="footer-item">
 <p class="theme-version">
   <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
-  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.25.0.
 </p></div>
       
     </div>
