@@ -852,6 +852,75 @@ functions.sample_wf_db_focused_msmash is used.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.initialization_tasks.initialize_sq_magnitudes_focused_spin_lsc">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.initialization_tasks.</span></span><span class="sig-name descname"><span class="pre">initialize_sq_magnitudes_focused_spin_lsc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sq_magnitude_focused_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sq_magnitude_focused'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sq_magnitude_other_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sq_magnitude_other'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.initialization_tasks.initialize_sq_magnitudes_focused_spin_lsc" title="Link to this definition">#</a></dt>
+<dd><p>Initializes the squared magnitudes of the spin-LSC focused sampling.</p>
+<div class="math notranslate nohighlight">
+\[|c_{\zeta'}|^2 = \frac{2 + \gamma_{\mathrm{W}}}{2\sqrt{N+1}}, \qquad
+|c_{\zeta}|^2 = \frac{\gamma_{\mathrm{W}}}{2\sqrt{N+1}}\ \ (\zeta \neq \zeta'),\]</div>
+<p>with <span class="math notranslate nohighlight">\(c\)</span> the wavefunction in the basis in which the sample is focused (see
+<code class="docutils literal notranslate"><span class="pre">functions.sample_wf_db_focused</span></code>), <span class="math notranslate nohighlight">\(\zeta'\)</span> its focused component and
+<span class="math notranslate nohighlight">\(\gamma_{\mathrm{W}}\)</span> the zero-point energy parameter (see
+<code class="docutils literal notranslate"><span class="pre">functions.calc_gamma_w</span></code>), so that the W-representation population estimator
+gives exactly 1 for the focused state and 0 for the others.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>sq_magnitude_focused_name</strong> – Name under which to store the squared magnitude of the focused component in
+the State object.</p></li>
+<li><p><strong>sq_magnitude_other_name</strong> – Name under which to store the squared magnitude of the other components in
+the State object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>sim.model.constants.num_quantum_states</strong> (<em>int</em>) – Number of quantum states N.</p>
+</dd>
+<dt class="field-odd">Writes<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state[sq_magnitude_focused_name]</strong> (<em>float</em>) – Squared magnitude of the focused component.</p></li>
+<li><p><strong>state[sq_magnitude_other_name]</strong> (<em>float</em>) – Squared magnitude of the other components.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.initialization_tasks.initialize_wf_db_focused">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.initialization_tasks.</span></span><span class="sig-name descname"><span class="pre">initialize_wf_db_focused</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'seed'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sq_magnitude_focused_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sq_magnitude_focused'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sq_magnitude_other_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'sq_magnitude_other'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.initialization_tasks.initialize_wf_db_focused" title="Link to this definition">#</a></dt>
+<dd><p>Samples the focused diabatic wavefunction of each trajectory.</p>
+<p>The draw is written back to <code class="docutils literal notranslate"><span class="pre">state[wf_db_name]</span></code>; see
+<code class="docutils literal notranslate"><span class="pre">functions.sample_wf_db_focused</span></code>.</p>
+<p>The squared magnitudes are set by the Algorithm, through a Task that writes them
+to the State object before this one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>wf_db_name</strong> – Name of the diabatic wavefunction in the State object.</p></li>
+<li><p><strong>seed_name</strong> – Name of the per-trajectory random seeds in the State object.</p></li>
+<li><p><strong>sq_magnitude_focused_name</strong> – Name of the squared magnitude of the focused component in the State object.</p></li>
+<li><p><strong>sq_magnitude_other_name</strong> – Name of the squared magnitude of the other components in the State object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Reads<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>state[wf_db_name]</strong> (<em>ndarray of shape (B, N), dtype=complex128</em>) – Supplied initial diabatic wavefunction.</p></li>
+<li><p><strong>state[seed_name]</strong> (<em>ndarray of shape (B,), dtype=int</em>) – Per-trajectory random seeds.</p></li>
+<li><p><strong>state[sq_magnitude_focused_name]</strong> (<em>float</em>) – Squared magnitude of the focused component.</p></li>
+<li><p><strong>state[sq_magnitude_other_name]</strong> (<em>float</em>) – Squared magnitude of the other components.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Writes<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state[wf_db_name]</strong> (<em>ndarray of shape (B, N), dtype=complex128</em>) – Sampled focused diabatic wavefunction.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>B = sim.settings.batch_size</p></li>
+<li><p>N = sim.model.constants.num_quantum_states</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="qclab.tasks.initialization_tasks.initialize_z_probe">
 <span class="sig-prename descclassname"><span class="pre">qclab.tasks.initialization_tasks.</span></span><span class="sig-name descname"><span class="pre">initialize_z_probe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dh_qc_dzc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dh_qc_dzc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z_probe_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'z_probe'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.initialization_tasks.initialize_z_probe" title="Link to this definition">#</a></dt>
 <dd><p>Initializes the probe coordinates for the Hessian of the classical Hamiltonian.</p>
@@ -2063,6 +2132,36 @@ computed for the single branch.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_quantum_energy_dm">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_quantum_energy_dm</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dm_db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">h_q_tot_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'h_q_tot'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantum_energy_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'quantum_energy'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_quantum_energy_dm" title="Link to this definition">#</a></dt>
+<dd><p>Updates the quantum energy w.r.t. the density matrix.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dm_db_name</strong> – Name of the diabatic density matrix in the State object.</p></li>
+<li><p><strong>h_q_tot_name</strong> – Name of the total Hamiltonian of the quantum subsystem in the State object.
+(<code class="docutils literal notranslate"><span class="pre">h_q</span> <span class="pre">+</span> <span class="pre">h_qc</span></code>)</p></li>
+<li><p><strong>quantum_energy_name</strong> – Name under which to store the quantum energy in the State object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Reads<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>state[dm_db_name]</strong> (<em>ndarray of shape (B, N, N), dtype=complex128</em>) – Density matrix elements in the diabatic basis.</p></li>
+<li><p><strong>state[h_q_tot_name]</strong> (<em>ndarray of shape (B, N, N), dtype=complex128</em>) – Total quantum Hamiltonian.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Writes<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state[quantum_energy_name]</strong> (<em>ndarray of shape (B,) dtype=float64</em>) – Quantum energy in each trajectory.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>B = sim.settings.batch_size</p></li>
+<li><p>N = sim.model.constants.num_quantum_states</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_dm_db_fssh">
 <span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_dm_db_fssh</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_adb_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_adb'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm_adb_0_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dm_adb_0'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">act_surf_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'act_surf'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dm_db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm_adb_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dm_adb'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">eigvecs_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'eigvecs'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_dm_db_fssh" title="Link to this definition">#</a></dt>
 <dd><p>Updates the diabatic density matrix for FSSH.</p>
@@ -2713,6 +2812,126 @@ and <span class="math notranslate nohighlight">\(c\)</span> the diabatic wavefun
 </ul>
 </dd></dl>
 
+<dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_wf_db_force_spin_lsc">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_wf_db_force_spin_lsc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_db_force_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_db_force_spin_lsc'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_wf_db_force_spin_lsc" title="Link to this definition">#</a></dt>
+<dd><p>Updates the wavefunction that weights the quantum–classical force.</p>
+<p>In spin-LSC, the force wavefunction is <span class="math notranslate nohighlight">\(\psi = (N+1)^{1/4} c\)</span>, with
+<span class="math notranslate nohighlight">\(c\)</span> the diabatic wavefunction, so that</p>
+<div class="math notranslate nohighlight">
+\[\langle\psi|\frac{\partial \hat{H}_{\mathrm{q-c}}}{\partial z_{\xi}^{*}}
+|\psi\rangle = \sqrt{N+1}\,
+\langle c|\frac{\partial \hat{H}_{\mathrm{q-c}}}{\partial z_{\xi}^{*}}|c\rangle.\]</div>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>wf_db_name</strong> – Name of the diabatic wavefunction in the State object.</p></li>
+<li><p><strong>wf_db_force_name</strong> – Name under which to store the force wavefunction in the State object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>sim.model.constants.num_quantum_states</strong> (<em>int</em>) – Number of quantum states N.</p>
+</dd>
+<dt class="field-odd">Reads<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state[wf_db_name]</strong> (<em>ndarray of shape (B, N), dtype=complex128</em>) – Wavefunction coefficients in the diabatic basis.</p>
+</dd>
+<dt class="field-even">Writes<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>state[wf_db_force_name]</strong> (<em>ndarray of shape (B, N), dtype=complex128</em>) – Scaled wavefunction for the quantum–classical force.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>B = sim.settings.batch_size</p></li>
+<li><p>N = sim.model.constants.num_quantum_states</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.update_tasks.add_zero_point_force_spin_lsc">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">add_zero_point_force_spin_lsc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dh_qc_dzc_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dh_qc_dzc'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">quantum_classical_force_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'quantum_classical_force'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zero_point_force_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'zero_point_force_spin_lsc'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.add_zero_point_force_spin_lsc" title="Link to this definition">#</a></dt>
+<dd><p>Adds the spin-LSC zero-point correction to the quantum–classical force.</p>
+<p>In spin-LSC, the correction is</p>
+<div class="math notranslate nohighlight">
+\[-\frac{\gamma_{\mathrm{W}}}{2}\,\mathrm{Tr}\,
+\frac{\partial \hat{H}_{\mathrm{q-c}}}{\partial z_{\xi}^{*}},\]</div>
+<p>with <span class="math notranslate nohighlight">\(\gamma_{\mathrm{W}}\)</span> the zero-point energy parameter (see
+<code class="docutils literal notranslate"><span class="pre">functions.calc_gamma_w</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>dh_qc_dzc_name</strong> – Name of the gradient of the quantum–classical interaction Hamiltonian in the
+State object.</p></li>
+<li><p><strong>quantum_classical_force_name</strong> – Name of the quantum–classical force in the State object.</p></li>
+<li><p><strong>zero_point_force_name</strong> – Name under which to store the zero-point correction in the State object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>sim.model.constants.num_quantum_states</strong> (<em>int</em>) – Number of quantum states N.</p></li>
+<li><p><strong>sim.model.constants.num_classical_coordinates</strong> (<em>int</em>) – Number of classical coordinates C.</p></li>
+<li><p><strong>sim.model.update_dh_qc_dzc</strong> (<em>bool</em>) – If <code class="docutils literal notranslate"><span class="pre">False</span></code>, the gradient of the quantum–classical interaction Hamiltonian
+does not change, so the stored correction is reused.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Reads<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>state[dh_qc_dzc_name]</strong> (<em>tuple</em>) – Gradient of the quantum–classical interaction Hamiltonian in sparse format.</p></li>
+<li><p><strong>state[quantum_classical_force_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Quantum–classical force.</p></li>
+<li><p><strong>state[zero_point_force_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Stored zero-point correction, with a positive sign (reused if
+<code class="docutils literal notranslate"><span class="pre">sim.model.update_dh_qc_dzc</span></code> is <code class="docutils literal notranslate"><span class="pre">False</span></code>).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Writes<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><strong>state[zero_point_force_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Zero-point correction with a positive sign, <span class="math notranslate nohighlight">\(\gamma_{\mathrm{W}}/2\)</span>
+times the trace of the gradient, which is subtracted from the
+quantum–classical force.</p></li>
+<li><p><strong>state[quantum_classical_force_name]</strong> (<em>ndarray of shape (B, C), dtype=complex128</em>) – Quantum–classical force including the zero-point correction.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>B = sim.settings.batch_size</p></li>
+<li><p>C = sim.model.constants.num_classical_coordinates</p></li>
+<li><p>A new array is written because <code class="docutils literal notranslate"><span class="pre">update_quantum_classical_force</span></code> stores
+the same array under its <code class="docutils literal notranslate"><span class="pre">_base</span></code> name.</p></li>
+</ul>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="qclab.tasks.update_tasks.update_dm_db_spin_lsc">
+<span class="sig-prename descclassname"><span class="pre">qclab.tasks.update_tasks.</span></span><span class="sig-name descname"><span class="pre">update_dm_db_spin_lsc</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sim</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">state</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parameters</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">wf_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'wf_db'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dm_db_name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'dm_db'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#qclab.tasks.update_tasks.update_dm_db_spin_lsc" title="Link to this definition">#</a></dt>
+<dd><p>Updates the diabatic density matrix with the W-representation estimator.</p>
+<div class="math notranslate nohighlight">
+\[\rho = \sqrt{N+1}\, c\, c^{\dagger} - \tfrac{\gamma_{\mathrm{W}}}{2} I,\]</div>
+<p>with <span class="math notranslate nohighlight">\(c\)</span> the diabatic wavefunction, <span class="math notranslate nohighlight">\(\gamma_{\mathrm{W}}\)</span> the
+zero-point energy parameter (see <code class="docutils literal notranslate"><span class="pre">functions.calc_gamma_w</span></code>) and <span class="math notranslate nohighlight">\(I\)</span> the
+identity.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Optional Keyword Arguments<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>wf_db_name</strong> – Name of the diabatic wavefunction in the State object.</p></li>
+<li><p><strong>dm_db_name</strong> – Name of the diabatic density matrix in the State object.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Constants and Settings<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>sim.model.constants.num_quantum_states</strong> (<em>int</em>) – Number of quantum states N.</p>
+</dd>
+<dt class="field-odd">Reads<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state[wf_db_name]</strong> (<em>ndarray of shape (B, N), dtype=complex128</em>) – Wavefunction coefficients in the diabatic basis.</p>
+</dd>
+<dt class="field-even">Writes<span class="colon">:</span></dt>
+<dd class="field-even"><p><strong>state[dm_db_name]</strong> (<em>ndarray of shape (B, N, N), dtype=complex128</em>) – Density matrix elements in the diabatic basis.</p>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<ul class="simple">
+<li><p>B = sim.settings.batch_size</p></li>
+<li><p>N = sim.model.constants.num_quantum_states</p></li>
+</ul>
+</dd></dl>
+
 </section>
 <section id="module-qclab.tasks.collect_tasks">
 <span id="collect-tasks"></span><h3>Collect Tasks<a class="headerlink" href="#module-qclab.tasks.collect_tasks" title="Link to this heading">#</a></h3>
@@ -2888,6 +3107,8 @@ output dictionary.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_dm_adb_0_fssh"><code class="docutils literal notranslate"><span class="pre">initialize_dm_adb_0_fssh()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_wf_db_msmash"><code class="docutils literal notranslate"><span class="pre">initialize_wf_db_msmash()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_act_surf_msmash"><code class="docutils literal notranslate"><span class="pre">initialize_act_surf_msmash()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_sq_magnitudes_focused_spin_lsc"><code class="docutils literal notranslate"><span class="pre">initialize_sq_magnitudes_focused_spin_lsc()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_wf_db_focused"><code class="docutils literal notranslate"><span class="pre">initialize_wf_db_focused()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_z_probe"><code class="docutils literal notranslate"><span class="pre">initialize_z_probe()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.initialization_tasks.initialize_physical_z_conj_matrix"><code class="docutils literal notranslate"><span class="pre">initialize_physical_z_conj_matrix()</span></code></a></li>
 </ul>
@@ -2923,6 +3144,7 @@ output dictionary.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_classical_energy_fssh"><code class="docutils literal notranslate"><span class="pre">update_classical_energy_fssh()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_quantum_energy_wf"><code class="docutils literal notranslate"><span class="pre">update_quantum_energy_wf()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_quantum_energy_act_surf"><code class="docutils literal notranslate"><span class="pre">update_quantum_energy_act_surf()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_quantum_energy_dm"><code class="docutils literal notranslate"><span class="pre">update_quantum_energy_dm()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_dm_db_fssh"><code class="docutils literal notranslate"><span class="pre">update_dm_db_fssh()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_adb_connection"><code class="docutils literal notranslate"><span class="pre">update_adb_connection()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_wf_adb_rk4"><code class="docutils literal notranslate"><span class="pre">update_wf_adb_rk4()</span></code></a></li>
@@ -2936,6 +3158,9 @@ output dictionary.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_z_hop_msmash"><code class="docutils literal notranslate"><span class="pre">update_z_hop_msmash()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_act_surf_hop_msmash"><code class="docutils literal notranslate"><span class="pre">update_act_surf_hop_msmash()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_dm_db_msmash"><code class="docutils literal notranslate"><span class="pre">update_dm_db_msmash()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_wf_db_force_spin_lsc"><code class="docutils literal notranslate"><span class="pre">update_wf_db_force_spin_lsc()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.add_zero_point_force_spin_lsc"><code class="docutils literal notranslate"><span class="pre">add_zero_point_force_spin_lsc()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#qclab.tasks.update_tasks.update_dm_db_spin_lsc"><code class="docutils literal notranslate"><span class="pre">update_dm_db_spin_lsc()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#module-qclab.tasks.collect_tasks">Collect Tasks</a><ul class="pst-show_toc_level nav section-nav flex-column">

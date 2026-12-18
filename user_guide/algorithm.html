@@ -1138,12 +1138,150 @@ Up to 10 crossings are resolved per update time step, and each crossing time is 
 </div>
 </div>
 </details></section>
+<section id="spin-mapping-linearized-semiclassical-example">
+<span id="spin-lsc-source"></span><h2>Spin-Mapping Linearized Semiclassical Example<a class="headerlink" href="#spin-mapping-linearized-semiclassical-example" title="Link to this heading">#</a></h2>
+<p>The spin-mapping linearized semiclassical (spin-LSC) algorithm of Runeson and Richardson (J. Chem. Phys. <strong>152</strong>, 084110, 2020) is defined in the module <code class="docutils literal notranslate"><span class="pre">qclab.algorithms.spin_mapping_linearized_semiclassical</span></code> (class <code class="docutils literal notranslate"><span class="pre">SpinMappingLinearizedSemiclassical</span></code>) and uses Tasks from the <code class="docutils literal notranslate"><span class="pre">qclab.tasks</span></code> module to populate its Recipes.
+The diabatic wavefunction is sampled from focused initial conditions in the W representation, and the classical coordinates are propagated with the corresponding force, which includes a zero-point energy correction.
+The focused initial conditions are constructed in the diabatic basis of the Model, so for more than two states and an initial superposition, the same system defined in a different diabatic basis generally yields different dynamics.</p>
+<div class="pst-scrollable-table-container"><table class="table" id="id7">
+<caption><span class="caption-text">Spin-LSC collected observables</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Key</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quantum_energy</span></code></p></td>
+<td><p>The quantum energy of the system, from the W-representation density matrix.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">classical_energy</span></code></p></td>
+<td><p>The classical energy of the system.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dm_db</span></code></p></td>
+<td><p>The diabatic density matrix from the W-representation population and coherence estimators.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">t</span></code></p></td>
+<td><p>The time points of the simulation.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>This implementation was developed and validated with reference to <a class="reference external" href="https://github.com/mandalgrouptamu/SQD">SQD</a>, used with permission from Arkajit Mandal.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-icon"><svg version="1.1" width="1.0em" height="1.0em" class="sd-octicon sd-octicon-code" viewBox="0 0 16 16" aria-hidden="true"><path d="m11.28 3.22 4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L13.94 8l-3.72-3.72a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215Zm-6.56 0a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L2.06 8l3.72 3.72a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215L.47 8.53a.75.75 0 0 1 0-1.06Z"></path></svg></span><span class="sd-summary-text">View full source</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="k">class</span><span class="w"> </span><span class="nc">SpinMappingLinearizedSemiclassical</span><span class="p">(</span><span class="n">Algorithm</span><span class="p">):</span>
+<span class="linenos"> 2</span><span class="w">    </span><span class="sd">"""</span>
+<span class="linenos"> 3</span><span class="sd">    Spin-mapping linearized semiclassical (spin-LSC) algorithm class.</span>
+<span class="linenos"> 4</span>
+<span class="linenos"> 5</span><span class="sd">    Each trajectory starts focused on the initial ``wf_db`` (see</span>
+<span class="linenos"> 6</span><span class="sd">    ``functions.sample_wf_db_focused``). For more than two states, focused sampling</span>
+<span class="linenos"> 7</span><span class="sd">    on a superposition depends on the basis the Model is written in, so a Model in</span>
+<span class="linenos"> 8</span><span class="sd">    another basis (for example the Holstein lattice in reciprocal space rather than</span>
+<span class="linenos"> 9</span><span class="sd">    real space) generally gives different results.</span>
+<span class="linenos">10</span>
+<span class="linenos">11</span><span class="sd">    Reference publications:</span>
+<span class="linenos">12</span>
+<span class="linenos">13</span><span class="sd">    * Runeson &amp; Richardson. J. Chem. Phys. 2019, 151 (4), 044119.</span>
+<span class="linenos">14</span><span class="sd">      https://doi.org/10.1063/1.5100506.</span>
+<span class="linenos">15</span><span class="sd">    * Runeson &amp; Richardson. J. Chem. Phys. 2020, 152 (8), 084110.</span>
+<span class="linenos">16</span><span class="sd">      https://doi.org/10.1063/1.5143412.</span>
+<span class="linenos">17</span><span class="sd">    * Mannouch &amp; Richardson. J. Chem. Phys. 2020, 153 (19), 194110.</span>
+<span class="linenos">18</span><span class="sd">      https://doi.org/10.1063/5.0031173.</span>
+<span class="linenos">19</span><span class="sd">    """</span>
+<span class="linenos">20</span>
+<span class="linenos">21</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">settings</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<span class="linenos">22</span>        <span class="k">if</span> <span class="n">settings</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">23</span>            <span class="n">settings</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="linenos">24</span>        <span class="bp">self</span><span class="o">.</span><span class="n">default_settings</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="linenos">25</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">default_settings</span><span class="p">,</span> <span class="n">settings</span><span class="p">)</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span>    <span class="n">initialization_recipe</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos">28</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">initialize_variable_objects</span><span class="p">,</span>
+<span class="linenos">29</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">initialize_norm_factor</span><span class="p">,</span>
+<span class="linenos">30</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">initialize_z</span><span class="p">,</span>
+<span class="linenos">31</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">initialize_sq_magnitudes_focused_spin_lsc</span><span class="p">,</span>
+<span class="linenos">32</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">initialize_wf_db_focused</span><span class="p">,</span>
+<span class="linenos">33</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_h_q_tot</span><span class="p">,</span>
+<span class="linenos">34</span>    <span class="p">]</span>
+<span class="linenos">35</span>
+<span class="linenos">36</span>    <span class="n">update_recipe</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos">37</span>        <span class="c1"># The classical coordinates see the wavefunction at the start of the update</span>
+<span class="linenos">38</span>        <span class="c1"># time step throughout it (as in ``MeanField``).</span>
+<span class="linenos">39</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_wf_db_force_spin_lsc</span><span class="p">,</span>
+<span class="linenos">40</span>        <span class="c1"># Begin RK4 integration steps.</span>
+<span class="linenos">41</span>        <span class="n">partial</span><span class="p">(</span><span class="n">tasks</span><span class="o">.</span><span class="n">update_classical_force</span><span class="p">,</span> <span class="n">z_name</span><span class="o">=</span><span class="s2">"z"</span><span class="p">),</span>
+<span class="linenos">42</span>        <span class="n">partial</span><span class="p">(</span>
+<span class="linenos">43</span>            <span class="n">tasks</span><span class="o">.</span><span class="n">update_quantum_classical_force</span><span class="p">,</span>
+<span class="linenos">44</span>            <span class="n">z_name</span><span class="o">=</span><span class="s2">"z"</span><span class="p">,</span>
+<span class="linenos">45</span>            <span class="n">wf_db_name</span><span class="o">=</span><span class="s2">"wf_db_force_spin_lsc"</span><span class="p">,</span>
+<span class="linenos">46</span>            <span class="n">wf_changed</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="linenos">47</span>        <span class="p">),</span>
+<span class="linenos">48</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">add_zero_point_force_spin_lsc</span><span class="p">,</span>
+<span class="linenos">49</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_z_rk4_k123</span><span class="p">,</span>
+<span class="linenos">50</span>        <span class="n">partial</span><span class="p">(</span><span class="n">tasks</span><span class="o">.</span><span class="n">update_classical_force</span><span class="p">,</span> <span class="n">z_name</span><span class="o">=</span><span class="s2">"z_1"</span><span class="p">),</span>
+<span class="linenos">51</span>        <span class="n">partial</span><span class="p">(</span>
+<span class="linenos">52</span>            <span class="n">tasks</span><span class="o">.</span><span class="n">update_quantum_classical_force</span><span class="p">,</span>
+<span class="linenos">53</span>            <span class="n">z_name</span><span class="o">=</span><span class="s2">"z_1"</span><span class="p">,</span>
+<span class="linenos">54</span>            <span class="n">wf_db_name</span><span class="o">=</span><span class="s2">"wf_db_force_spin_lsc"</span><span class="p">,</span>
+<span class="linenos">55</span>            <span class="n">wf_changed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">56</span>        <span class="p">),</span>
+<span class="linenos">57</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">add_zero_point_force_spin_lsc</span><span class="p">,</span>
+<span class="linenos">58</span>        <span class="n">partial</span><span class="p">(</span><span class="n">tasks</span><span class="o">.</span><span class="n">update_z_rk4_k123</span><span class="p">,</span> <span class="n">z_name</span><span class="o">=</span><span class="s2">"z"</span><span class="p">,</span> <span class="n">z_k_name</span><span class="o">=</span><span class="s2">"z_2"</span><span class="p">,</span> <span class="n">k_name</span><span class="o">=</span><span class="s2">"z_rk4_k2"</span><span class="p">),</span>
+<span class="linenos">59</span>        <span class="n">partial</span><span class="p">(</span><span class="n">tasks</span><span class="o">.</span><span class="n">update_classical_force</span><span class="p">,</span> <span class="n">z_name</span><span class="o">=</span><span class="s2">"z_2"</span><span class="p">),</span>
+<span class="linenos">60</span>        <span class="n">partial</span><span class="p">(</span>
+<span class="linenos">61</span>            <span class="n">tasks</span><span class="o">.</span><span class="n">update_quantum_classical_force</span><span class="p">,</span>
+<span class="linenos">62</span>            <span class="n">z_name</span><span class="o">=</span><span class="s2">"z_2"</span><span class="p">,</span>
+<span class="linenos">63</span>            <span class="n">wf_db_name</span><span class="o">=</span><span class="s2">"wf_db_force_spin_lsc"</span><span class="p">,</span>
+<span class="linenos">64</span>            <span class="n">wf_changed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">65</span>        <span class="p">),</span>
+<span class="linenos">66</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">add_zero_point_force_spin_lsc</span><span class="p">,</span>
+<span class="linenos">67</span>        <span class="n">partial</span><span class="p">(</span>
+<span class="linenos">68</span>            <span class="n">tasks</span><span class="o">.</span><span class="n">update_z_rk4_k123</span><span class="p">,</span>
+<span class="linenos">69</span>            <span class="n">z_name</span><span class="o">=</span><span class="s2">"z"</span><span class="p">,</span>
+<span class="linenos">70</span>            <span class="n">z_k_name</span><span class="o">=</span><span class="s2">"z_3"</span><span class="p">,</span>
+<span class="linenos">71</span>            <span class="n">k_name</span><span class="o">=</span><span class="s2">"z_rk4_k3"</span><span class="p">,</span>
+<span class="linenos">72</span>            <span class="n">dt_factor</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+<span class="linenos">73</span>        <span class="p">),</span>
+<span class="linenos">74</span>        <span class="n">partial</span><span class="p">(</span><span class="n">tasks</span><span class="o">.</span><span class="n">update_classical_force</span><span class="p">,</span> <span class="n">z_name</span><span class="o">=</span><span class="s2">"z_3"</span><span class="p">),</span>
+<span class="linenos">75</span>        <span class="n">partial</span><span class="p">(</span>
+<span class="linenos">76</span>            <span class="n">tasks</span><span class="o">.</span><span class="n">update_quantum_classical_force</span><span class="p">,</span>
+<span class="linenos">77</span>            <span class="n">z_name</span><span class="o">=</span><span class="s2">"z_3"</span><span class="p">,</span>
+<span class="linenos">78</span>            <span class="n">wf_db_name</span><span class="o">=</span><span class="s2">"wf_db_force_spin_lsc"</span><span class="p">,</span>
+<span class="linenos">79</span>            <span class="n">wf_changed</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+<span class="linenos">80</span>        <span class="p">),</span>
+<span class="linenos">81</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">add_zero_point_force_spin_lsc</span><span class="p">,</span>
+<span class="linenos">82</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_z_rk4_k4</span><span class="p">,</span>
+<span class="linenos">83</span>        <span class="c1"># End RK4 integration steps.</span>
+<span class="linenos">84</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_wf_db_rk4</span><span class="p">,</span>
+<span class="linenos">85</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_h_q_tot</span><span class="p">,</span>
+<span class="linenos">86</span>    <span class="p">]</span>
+<span class="linenos">87</span>
+<span class="linenos">88</span>    <span class="n">collect_recipe</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos">89</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_t</span><span class="p">,</span>
+<span class="linenos">90</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_dm_db_spin_lsc</span><span class="p">,</span>
+<span class="linenos">91</span>        <span class="c1"># With the W-representation dm_db, this is the spin-LSC quantum energy.</span>
+<span class="linenos">92</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_quantum_energy_dm</span><span class="p">,</span>
+<span class="linenos">93</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">update_classical_energy</span><span class="p">,</span>
+<span class="linenos">94</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">collect_t</span><span class="p">,</span>
+<span class="linenos">95</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">collect_dm_db</span><span class="p">,</span>
+<span class="linenos">96</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">collect_classical_energy</span><span class="p">,</span>
+<span class="linenos">97</span>        <span class="n">tasks</span><span class="o">.</span><span class="n">collect_quantum_energy</span><span class="p">,</span>
+<span class="linenos">98</span>    <span class="p">]</span>
+</pre></div>
+</div>
+</div>
+</details></section>
 <section id="ab-initio-mean-field-example">
 <span id="ab-initio-mf-source"></span><h2>Ab Initio Mean-Field Example<a class="headerlink" href="#ab-initio-mean-field-example" title="Link to this heading">#</a></h2>
 <p>As an example of an Algorithm customized to Model objects defined in an adiabatic basis for compatibility with <em>ab initio</em> calculations, here we include the source code for the <em>ab initio</em>
 mean-field (Ehrenfest) algorithm implemented in the module <code class="docutils literal notranslate"><span class="pre">qclab.algorithms.mean_field</span></code> (class <code class="docutils literal notranslate"><span class="pre">MeanFieldAbInitio</span></code>).</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id7">
-<caption><span class="caption-text"><em>Ab initio</em> mean-field collected observables</span><a class="headerlink" href="#id7" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id8">
+<caption><span class="caption-text"><em>Ab initio</em> mean-field collected observables</span><a class="headerlink" href="#id8" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 75.0%" />
@@ -1291,8 +1429,8 @@ mean-field (Ehrenfest) algorithm implemented in the module <code class="docutils
 <span id="ab-initio-fssh-source"></span><h2>Ab Initio Surface Hopping Example<a class="headerlink" href="#ab-initio-surface-hopping-example" title="Link to this heading">#</a></h2>
 <p>We also include the source code for the <em>ab initio</em> fewest-switches surface hopping algorithm implemented in the module <code class="docutils literal notranslate"><span class="pre">qclab.algorithms.fewest_switches_surface_hopping</span></code>
 (class <code class="docutils literal notranslate"><span class="pre">FewestSwitchesSurfaceHoppingAbInitio</span></code>).</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id8">
-<caption><span class="caption-text"><em>Ab initio</em> FSSH collected observables</span><a class="headerlink" href="#id8" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id9">
+<caption><span class="caption-text"><em>Ab initio</em> FSSH collected observables</span><a class="headerlink" href="#id9" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 75.0%" />
@@ -1489,8 +1627,8 @@ mean-field (Ehrenfest) algorithm implemented in the module <code class="docutils
 calculated only before the dynamics start, to initialize the adiabatic connection; during the dynamics, the adiabatic connection follows from wavefunction overlaps (the default).
 The adiabatic wavefunction <code class="docutils literal notranslate"><span class="pre">wf_adb</span></code> is propagated as in <em>ab initio</em> fewest-switches surface hopping and gives the coherences of <code class="docutils literal notranslate"><span class="pre">dm_adb</span></code>. The multi-state target selection rule is set by the <code class="docutils literal notranslate"><span class="pre">target_selection</span></code> keyword argument of <code class="docutils literal notranslate"><span class="pre">update_hop_prob_lzsh</span></code> in the update Recipe
 (default <code class="docutils literal notranslate"><span class="pre">&quot;maximum_curvature&quot;</span></code>).</p>
-<div class="pst-scrollable-table-container"><table class="table" id="id9">
-<caption><span class="caption-text"><em>Ab initio</em> LZSH collected observables</span><a class="headerlink" href="#id9" title="Link to this table">#</a></caption>
+<div class="pst-scrollable-table-container"><table class="table" id="id10">
+<caption><span class="caption-text"><em>Ab initio</em> LZSH collected observables</span><a class="headerlink" href="#id10" title="Link to this table">#</a></caption>
 <colgroup>
 <col style="width: 25.0%" />
 <col style="width: 75.0%" />
@@ -1724,6 +1862,7 @@ The adiabatic wavefunction <code class="docutils literal notranslate"><span clas
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#surface-hopping-example">Surface Hopping Example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#multi-state-mapping-approach-to-surface-hopping-example">Multi-State Mapping Approach to Surface Hopping Example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#landauzener-surface-hopping-example">Landau–Zener Surface Hopping Example</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#spin-mapping-linearized-semiclassical-example">Spin-Mapping Linearized Semiclassical Example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ab-initio-mean-field-example">Ab Initio Mean-Field Example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ab-initio-surface-hopping-example">Ab Initio Surface Hopping Example</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ab-initio-landauzener-surface-hopping-example">Ab Initio Landau–Zener Surface Hopping Example</a></li>
